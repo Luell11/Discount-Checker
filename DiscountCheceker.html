@@ -1,0 +1,108 @@
+<!DOCTYPE html lang>
+<html>
+<head>
+	<title>Shopping Discount Checker</title>
+	
+<style>
+body{
+	background-color: black;
+	color: white;
+}
+
+.box{
+	
+	justify-content: center;
+	align-items: center;
+	margin-top: 200px;
+	border: 2px solid red;
+	
+}
+
+.header{
+	display: flex;
+	justify-content: center;
+	
+}
+
+.box-box{
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	
+	padding: 5px;
+	gap: 10px;
+	
+}
+
+.box2{
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+.button{
+	border: 2px solid yellow;
+	border-radius: 16px;
+	padding: 8px;
+	background-color: yellow;
+	cursor: pointer;
+	
+}
+
+input{
+	padding: 8px;
+	border-radius: 16px;
+}
+</style>
+</head>
+<body>
+
+
+<div class="box">
+	<div class="header">
+	<h2>Shopping Discount Checker</h2>
+	</div>
+	<div class="box-box">
+
+
+	<label>Enter your purchase amount ($): </label>
+	<input type="number" id="amount">
+	<br>
+
+	<label>Is a member? (Yes/No) </label>
+	<input type="value" id="member">
+</div>
+	<br>
+	<div class="box2">
+	<button onclick="checkMembership()" class="button">Calculate</button>
+	</div>
+	<div class="box2">
+	<p id="result">Result: </p>
+	</div>
+	
+	<br><br>
+	
+</div>
+
+<script>
+
+function checkMembership() {
+	let amount = document.getElementById("amount").value;
+	let member = document.getElementById("member").value;
+	
+	if (amount >= 100) {
+		document.getElementById("result").innerHTML = "Result: You received a 10% discount";
+		
+		if (member == "Yes") {
+			document.getElementById("result").innerHTML ="Result: You received a 20% discount";
+		}
+	}
+	else{
+		document.getElementById("result").innerHTML ="Result: No discount available";
+	}
+}
+
+</script>
+
+</body>
+</html>
